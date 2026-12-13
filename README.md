@@ -1,16 +1,15 @@
-# DSCI 552 — Final Project: Transfer Learning for Image Classification
+# DSCI 552 — Final Project
 
-**Olivia Liau** — @oliauusc — USC ID: 2625431606
+**Olivia Liau**, @oliauusc, USC ID: 2625431606
 
 Seven-class scene classifier (buildings, desert, forest, glacier, mountain, sea, street) built on
-frozen ImageNet-pretrained backbones — **ResNet50**, **ResNet101** (stand-in for the handout's
-"ResNet100"; no framework ships a ResNet100), **EfficientNetB0**, and **VGG16** — each paired with a
+frozen ImageNet-pretrained backbones — **ResNet50**, **ResNet101**, **EfficientNetB0**, and **VGG16** — each paired with a
 small trainable head (ReLU + batch normalization + 20% dropout + L2, softmax output) trained with
 Adam and categorical cross-entropy under validation-based early stopping, per the assignment.
 
 ## Environment setup
 
-Requires Python ≥ 3.10 (tested on 3.12, Apple Silicon / TensorFlow CPU).
+(tested on 3.12, Apple Silicon / TensorFlow CPU).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # or: uv venv --python 3.12 .venv
@@ -27,10 +26,6 @@ data/
 ├── seg_train/<class>/*.jpg     # buildings, desert, forest, glacier, mountain, sea, street
 └── seg_test/<class>/*.jpg
 ```
-
-e.g. download Kaggle's "Intel Image Classification" dataset (`puneet6060/intel-image-classification`)
-and copy its `seg_train/` and `seg_test/` folders into `data/`. The notebook verifies the exact
-expected counts (16,034 / 3,400) on startup.
 
 ## Run the notebook
 
@@ -61,4 +56,3 @@ Or open the notebook in Jupyter and use **Kernel → Restart Kernel and Run All 
 validation split & labels, 1(b)ii resizing, 1(c)i transfer learning (frozen backbones), 1(c)ii
 training-only augmentation, 1(c)iii head/optimizer/loss, 1(c)iv training & early stopping with
 error-vs-epoch curves, 1(c)v precision/recall/AUC/F1 and model comparison.
-`notebook/results_by_split.csv` holds the metrics table for all models and splits.
