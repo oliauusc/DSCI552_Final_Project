@@ -1,0 +1,20 @@
+# --- OS / editor / tooling junk ---------------------------------------------
+.DS_Store
+.claude/
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+
+# --- Jupyter ----------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Dataset (supplied images are not kept in version control) ---------------
+# Repository stays light per the assignment rules: the Intel Image Classification
+# dataset must be downloaded separately into data/ (see README.md).
+data/
+
+# --- Bulky generated artifacts (recreated by the notebook) -------------------
+notebook/features/
+notebook/checkpoints/
